@@ -1,0 +1,169 @@
+ /* body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #111827;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color: #e6eef8;
+    }
+
+    .card {
+      background: linear-gradient(180deg,#0f1724 0%, #0b1220 100%);
+      padding: 28px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+      width: 320px;
+    }
+
+    /* BULB */
+    .bulb-wrap {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .bulb {
+      width: 110px;
+      height: 140px;
+      position: relative;
+      border-radius: 60% 60% 48% 48%;
+      background: radial-gradient(circle at 35% 30%, #fff7c8 0%, #fff1a0 20%, #f0d86b 45%, #e8c94e 65%, #d1b03a 100%);
+      box-shadow: 0 6px 30px rgba(250,220,120,0.08), inset 0 -6px 18px rgba(0,0,0,0.25);
+      transform-origin: center top;
+      transition: transform 300ms ease;
+      filter: grayscale(1) brightness(0.2);
+    }
+
+    /* metallic cap */
+    .cap {
+      position: absolute;
+      bottom: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 68px;
+      height: 28px;
+      background: linear-gradient(180deg,#9aa3ae,#6b7177);
+      border-radius: 6px;
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.15);
+    }
+
+    .socket {
+      position: absolute;
+      bottom: -34px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 10px;
+      background: #39424a;
+      border-radius: 3px;
+    }
+
+    /* filament */
+    .filament {
+      position: absolute;
+      top: 42%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.35);
+      opacity: 0.25;
+      transition: opacity 300ms ease, box-shadow 300ms;
+      background: radial-gradient(circle at 40% 30%, rgba(255,255,255,0.85) 0%, rgba(255,200,100,0.2) 25%, rgba(0,0,0,0.02) 60%);
+    }
+
+    /* glow when on */
+    .bulb.on {
+      transform: scale(1.03);
+      filter: none;
+      box-shadow:
+        0 6px 30px rgba(255,210,90,0.08),
+        0 0 60px rgba(255,200,80,0.18),
+        0 0 120px rgba(255,180,50,0.09);
+      animation: gentle 3s ease-in-out infinite;
+    }
+
+    .bulb.on .filament {
+      opacity: 1;
+      box-shadow: 0 0 18px rgba(255,230,140,0.9), 0 0 36px rgba(255,200,60,0.6);
+      background: radial-gradient(circle at 40% 30%, rgba(255,255,255,0.95) 0%, rgba(255,220,80,0.22) 25%, rgba(255,170,40,0.02) 60%);
+    }
+
+    @keyframes gentle {
+      0% { transform: scale(1.02); }
+      50% { transform: scale(1.04); }
+      100% { transform: scale(1.02); }
+    }
+
+    /* switch */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .label {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .switch {
+      --w: 58px;
+      --h: 34px;
+      position: relative;
+      width: var(--w);
+      height: var(--h);
+      border-radius: calc(var(--h) / 2);
+      background: linear-gradient(180deg,#22272e,#101418);
+      box-shadow: inset 0 2px 6px rgba(255,255,255,0.02);
+      padding: 4px;
+      cursor: pointer;
+      transition: background 200ms ease;
+    }
+
+    .switch .knob {
+      width: calc(var(--h) - 8px);
+      height: calc(var(--h) - 8px);
+      border-radius: 50%;
+      background: linear-gradient(180deg,#fafafa,#e6e6e6);
+      box-shadow: 0 4px 8px rgba(2,6,23,0.5);
+      transform: translateX(0);
+      transition: transform 240ms cubic-bezier(.2,.9,.3,1), background 200ms;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #333;
+      user-select: none;
+    }
+
+    .switch.on {
+      background: linear-gradient(90deg,#ffd57a,#ffb84d);
+    }
+
+    .switch.on .knob {
+      transform: translateX(calc(var(--w) - var(--h)));
+      background: linear-gradient(180deg,#fff4d9,#fff1bf);
+      color: #5a3500;
+    }
+
+    /* focus for accessibility */
+    .switch:focus {
+      outline: 3px solid rgba(255,210,80,0.24);
+      outline-offset: 4px;
+    }
+
+    small.hint {
+      display:block;
+      margin-top:8px;
+      opacity:0.7;
+      font-size:12px;
+    } 
